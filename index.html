@@ -3,779 +3,661 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simpleview Summit — Takeaways for Visit Loudoun</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Simpleview Summit Takeaways</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --navy: #1a2e45;
-    --gold: #c9a84c;
-    --gold-light: #e8d08a;
-    --cream: #faf8f3;
-    --warm-gray: #f0ece3;
-    --text: #2c2c2c;
-    --muted: #6b6b6b;
-    --white: #ffffff;
-    --accent-green: #4a7c59;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--cream);
-    color: var(--text);
-    overflow: hidden;
-    height: 100vh;
-    width: 100vw;
-  }
-
-  /* ── SLIDE ENGINE ── */
-  .slides { width: 100%; height: 100vh; position: relative; }
-
-  .slide {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(24px);
-    transition: opacity 0.45s ease, transform 0.45s ease;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .slide.active {
-    opacity: 1;
-    pointer-events: all;
-    transform: translateY(0);
-  }
-
-  /* ── NAVIGATION ── */
-  .nav {
-    position: fixed;
-    bottom: 32px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    z-index: 100;
-    background: rgba(26,46,69,0.9);
-    backdrop-filter: blur(8px);
-    padding: 10px 20px;
-    border-radius: 40px;
-    border: 1px solid rgba(201,168,76,0.3);
-  }
-
-  .nav button {
-    background: none;
-    border: none;
-    color: var(--gold-light);
-    font-size: 18px;
-    cursor: pointer;
-    padding: 4px 10px;
-    border-radius: 6px;
-    transition: background 0.2s;
-    font-family: 'DM Sans', sans-serif;
-  }
-
-  .nav button:hover { background: rgba(201,168,76,0.15); }
-  .nav button:disabled { opacity: 0.3; cursor: default; }
-
-  .nav .counter {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    color: rgba(255,255,255,0.5);
-    min-width: 60px;
-    text-align: center;
-    letter-spacing: 0.05em;
-  }
-
-  .dots {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-  }
-
-  .dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: rgba(201,168,76,0.3);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .dot.active {
-    background: var(--gold);
-    width: 18px;
-    border-radius: 3px;
-  }
-
-  /* ── SLIDE 1: TITLE ── */
-  #s1 {
-    background: var(--navy);
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 60px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  #s1::before {
-    content: '';
-    position: absolute;
-    top: -100px; right: -100px;
-    width: 500px; height: 500px;
-    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
-    border-radius: 50%;
-  }
-
-  #s1::after {
-    content: '';
-    position: absolute;
-    bottom: -80px; left: -80px;
-    width: 350px; height: 350px;
-    background: radial-gradient(circle, rgba(74,124,89,0.15) 0%, transparent 70%);
-    border-radius: 50%;
-  }
-
-  .title-eyebrow {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 20px;
-  }
-
-  .title-main {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(42px, 5vw, 68px);
-    font-weight: 700;
-    color: var(--white);
-    line-height: 1.1;
-    margin-bottom: 16px;
-  }
-
-  .title-sub {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(18px, 2.2vw, 26px);
-    color: var(--gold-light);
-    font-weight: 400;
-    font-style: italic;
-    margin-bottom: 40px;
-  }
-
-  .title-divider {
-    width: 60px;
-    height: 2px;
-    background: var(--gold);
-    margin: 0 auto 32px;
-  }
-
-  .title-meta {
-    font-size: 14px;
-    color: rgba(255,255,255,0.45);
-    letter-spacing: 0.05em;
-  }
-
-  /* ── SLIDE 2: CONTEXT ── */
-  #s2 {
-    background: var(--cream);
-    padding: 60px 80px;
-    justify-content: center;
-  }
-
-  .slide-label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 12px;
-  }
-
-  .slide-heading {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(28px, 3.5vw, 48px);
-    color: var(--navy);
-    margin-bottom: 36px;
-    line-height: 1.15;
-  }
-
-  .context-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-
-  .context-card {
-    background: var(--white);
-    border: 1px solid rgba(26,46,69,0.08);
-    border-radius: 12px;
-    padding: 28px 32px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .context-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 4px; height: 100%;
-    background: var(--gold);
-  }
-
-  .context-card h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 18px;
-    color: var(--navy);
-    margin-bottom: 10px;
-  }
-
-  .context-card p {
-    font-size: 15px;
-    line-height: 1.65;
-    color: var(--muted);
-  }
-
-  .context-card strong { color: var(--navy); font-weight: 600; }
-
-  /* ── SLIDE 3–8: SECTION SLIDES ── */
-  .section-slide {
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    height: 100%;
-  }
-
-  .section-sidebar {
-    background: var(--navy);
-    padding: 60px 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .section-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 80px;
-    color: rgba(201,168,76,0.15);
-    line-height: 1;
-    margin-bottom: 16px;
-  }
-
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 26px;
-    color: var(--white);
-    line-height: 1.2;
-    margin-bottom: 16px;
-  }
-
-  .section-tag {
-    display: inline-block;
-    background: rgba(201,168,76,0.15);
-    border: 1px solid rgba(201,168,76,0.3);
-    color: var(--gold-light);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    padding: 5px 12px;
-    border-radius: 20px;
-  }
-
-  .section-content {
-    background: var(--cream);
-    padding: 60px 64px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    overflow-y: auto;
-  }
-
-  .section-intro {
-    font-size: 17px;
-    line-height: 1.7;
-    color: var(--muted);
-    margin-bottom: 28px;
-    max-width: 600px;
-  }
-
-  .points-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .points-list li {
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--text);
-  }
-
-  .points-list li::before {
-    content: '';
-    display: block;
-    flex-shrink: 0;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--gold);
-    margin-top: 8px;
-  }
-
-  .points-list li strong { color: var(--navy); font-weight: 600; }
-
-  .stat-highlight {
-    background: var(--navy);
-    color: var(--white);
-    border-radius: 10px;
-    padding: 20px 28px;
-    margin-bottom: 24px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-  }
-
-  .stat-highlight .stat-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 42px;
-    color: var(--gold);
-    line-height: 1;
-    flex-shrink: 0;
-  }
-
-  .stat-highlight .stat-text {
-    font-size: 15px;
-    line-height: 1.5;
-    color: rgba(255,255,255,0.75);
-  }
-
-  .cleanup-stat {
-    display: flex;
-    gap: 16px;
-    margin-bottom: 24px;
-    flex-wrap: wrap;
-  }
-
-  .cleanup-pill {
-    background: var(--warm-gray);
-    border: 1px solid rgba(26,46,69,0.1);
-    border-radius: 8px;
-    padding: 14px 20px;
-    text-align: center;
-  }
-
-  .cleanup-pill .num {
-    font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    color: var(--navy);
-    display: block;
-    font-weight: 700;
-  }
-
-  .cleanup-pill .label {
-    font-size: 12px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-
-  /* ── SLIDE 9: SUMMARY TABLE ── */
-  #s9 {
-    background: var(--cream);
-    padding: 60px 80px;
-    justify-content: center;
-  }
-
-  .summary-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 8px;
-  }
-
-  .summary-table thead th {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding: 10px 20px;
-    text-align: left;
-    border-bottom: 2px solid var(--gold);
-  }
-
-  .summary-table tbody tr {
-    border-bottom: 1px solid rgba(26,46,69,0.07);
-    transition: background 0.15s;
-  }
-
-  .summary-table tbody tr:hover { background: var(--white); }
-
-  .summary-table tbody td {
-    padding: 14px 20px;
-    font-size: 14px;
-    line-height: 1.5;
-    vertical-align: top;
-  }
-
-  .summary-table tbody td:first-child {
-    font-weight: 600;
-    color: var(--navy);
-    white-space: nowrap;
-  }
-
-  .summary-table tbody td:last-child { color: var(--muted); }
-
-  /* ── SLIDE 10: CLOSE ── */
-  #s10 {
-    background: var(--navy);
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 60px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  #s10::before {
-    content: '';
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 65%);
-    border-radius: 50%;
-  }
-
-  .close-icon {
-    font-size: 48px;
-    margin-bottom: 24px;
-  }
-
-  .close-heading {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(28px, 3.5vw, 46px);
-    color: var(--white);
-    margin-bottom: 20px;
-    line-height: 1.15;
-  }
-
-  .close-body {
-    font-size: 16px;
-    color: rgba(255,255,255,0.55);
-    max-width: 560px;
-    line-height: 1.7;
-    margin: 0 auto 40px;
-  }
-
-  .next-steps {
-    display: flex;
-    gap: 16px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .next-step-chip {
-    background: rgba(201,168,76,0.12);
-    border: 1px solid rgba(201,168,76,0.25);
-    color: var(--gold-light);
-    padding: 10px 20px;
-    border-radius: 24px;
-    font-size: 13px;
-    font-weight: 500;
-  }
-
-  /* Keyboard hint */
-  .key-hint {
-    position: fixed;
-    top: 24px;
-    right: 28px;
-    font-size: 11px;
-    color: rgba(0,0,0,0.25);
-    letter-spacing: 0.05em;
-    z-index: 99;
-  }
-
-  #s1 ~ .key-hint, #s10 ~ .key-hint { color: rgba(255,255,255,0.2); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #1a2e45;
+  --gold: #c9a84c;
+  --gold-light: #e8d08a;
+  --cream: #faf8f3;
+  --warm-gray: #f0ece3;
+  --text: #2c2c2c;
+  --muted: #666;
+  --white: #fff;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background: var(--cream);
+  color: var(--text);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* SLIDE ENGINE */
+.slides { width: 100%; height: 100vh; position: relative; }
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  display: flex;
+  flex-direction: column;
+}
+.slide.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+}
+
+/* NAV */
+.nav {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 100;
+  background: rgba(26,46,69,0.92);
+  backdrop-filter: blur(8px);
+  padding: 9px 18px;
+  border-radius: 40px;
+  border: 1px solid rgba(201,168,76,0.3);
+}
+.nav button {
+  background: none;
+  border: none;
+  color: var(--gold-light);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.nav button:hover { background: rgba(201,168,76,0.15); }
+.nav button:disabled { opacity: 0.3; cursor: default; }
+.nav .counter {
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+  min-width: 52px;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+.dots { display: flex; gap: 5px; align-items: center; }
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.3);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.dot.active { background: var(--gold); width: 16px; border-radius: 3px; }
+
+/* SHARED ELEMENTS */
+.eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.page-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 3.2vw, 44px);
+  color: var(--navy);
+  line-height: 1.15;
+  margin-bottom: 32px;
+}
+
+/* SLIDE 1: TITLE */
+#s1 {
+  background: var(--navy);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px;
+  overflow: hidden;
+  position: relative;
+}
+#s1::before {
+  content: '';
+  position: absolute;
+  top: -120px; right: -120px;
+  width: 480px; height: 480px;
+  background: radial-gradient(circle, rgba(201,168,76,0.11) 0%, transparent 68%);
+  border-radius: 50%;
+}
+#s1::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -80px;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(74,124,89,0.13) 0%, transparent 68%);
+  border-radius: 50%;
+}
+.t-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+.t-main {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(44px, 6vw, 72px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.05;
+  margin-bottom: 14px;
+}
+.t-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 2.2vw, 26px);
+  color: var(--gold-light);
+  font-style: italic;
+  font-weight: 400;
+  margin-bottom: 36px;
+}
+.t-rule { width: 56px; height: 2px; background: var(--gold); margin: 0 auto 28px; }
+.t-meta { font-size: 13px; color: rgba(255,255,255,0.4); letter-spacing: 0.06em; }
+
+/* SLIDE 2: CONTEXT */
+#s2 {
+  padding: 56px 80px;
+  justify-content: center;
+}
+.context-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.ctx-card {
+  background: var(--white);
+  border: 1px solid rgba(26,46,69,0.08);
+  border-radius: 10px;
+  padding: 26px 28px;
+  position: relative;
+  overflow: hidden;
+}
+.ctx-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--gold);
+}
+.ctx-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.ctx-card p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* SECTION SLIDES (3-8) */
+.section-wrap {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  height: 100%;
+}
+.sidebar {
+  background: var(--navy);
+  padding: 56px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.s-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 72px;
+  color: rgba(201,168,76,0.14);
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.s-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.s-tag {
+  display: inline-block;
+  background: rgba(201,168,76,0.13);
+  border: 1px solid rgba(201,168,76,0.28);
+  color: var(--gold-light);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 20px;
+}
+.content {
+  background: var(--cream);
+  padding: 56px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-y: auto;
+}
+.intro {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-bottom: 24px;
+  max-width: 580px;
+}
+
+/* STAT BOX */
+.stat-box {
+  background: var(--navy);
+  border-radius: 10px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  color: var(--gold);
+  line-height: 1;
+  flex-shrink: 0;
+}
+.stat-text { font-size: 14px; line-height: 1.55; color: rgba(255,255,255,0.72); }
+
+/* CLEANUP PILLS */
+.pills { display: flex; gap: 14px; margin-bottom: 22px; }
+.pill {
+  background: var(--warm-gray);
+  border: 1px solid rgba(26,46,69,0.09);
+  border-radius: 8px;
+  padding: 13px 18px;
+  text-align: center;
+}
+.pill-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--navy);
+  display: block;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.pill-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* BULLET LIST — key fix: use spans, no inline bold transitions */
+.blist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.blist li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--text);
+}
+.blist li::before {
+  content: '';
+  display: block;
+  flex-shrink: 0;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  margin-top: 9px;
+}
+/* Bold label on its own line to avoid inline bold/normal spacing gap */
+.blist li .lbl {
+  display: block;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 1px;
+}
+
+/* SLIDE 9: TABLE */
+#s9 { padding: 52px 76px; justify-content: center; }
+.sum-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.sum-table thead th {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 9px 18px;
+  text-align: left;
+  border-bottom: 2px solid var(--gold);
+}
+.sum-table tbody tr { border-bottom: 1px solid rgba(26,46,69,0.07); transition: background 0.15s; }
+.sum-table tbody tr:hover { background: var(--white); }
+.sum-table tbody td { padding: 12px 18px; font-size: 13.5px; line-height: 1.5; vertical-align: top; }
+.sum-table tbody td:first-child { font-weight: 600; color: var(--navy); white-space: nowrap; }
+.sum-table tbody td:last-child { color: var(--muted); }
+
+/* SLIDE 10: CLOSE */
+#s10 {
+  background: var(--navy);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px;
+  overflow: hidden;
+  position: relative;
+}
+#s10::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 560px; height: 560px;
+  background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 65%);
+  border-radius: 50%;
+}
+.close-icon { font-size: 44px; margin-bottom: 22px; }
+.close-h {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 3.5vw, 46px);
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+.close-p { font-size: 15px; color: rgba(255,255,255,0.5); max-width: 520px; line-height: 1.7; margin: 0 auto 36px; }
+.chips { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.chip {
+  background: rgba(201,168,76,0.11);
+  border: 1px solid rgba(201,168,76,0.24);
+  color: var(--gold-light);
+  padding: 9px 18px;
+  border-radius: 24px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
 </style>
 </head>
 <body>
-
 <div class="slides">
 
-  <!-- SLIDE 1: Title -->
-  <div class="slide active" id="s1">
-    <div class="title-eyebrow">Visit Loudoun · Marketing Team</div>
-    <div class="title-main">Simpleview Summit</div>
-    <div class="title-sub">What I Learned & What It Means for Us</div>
-    <div class="title-divider"></div>
-    <div class="title-meta">Atlanta, GA · June 2026 · AJ Mirabal Jr.</div>
-  </div>
+<!-- S1: TITLE -->
+<div class="slide active" id="s1">
+  <div class="t-eyebrow">Visit Loudoun &nbsp;&#xB7;&nbsp; Marketing Team</div>
+  <div class="t-main">Simpleview Summit</div>
+  <div class="t-sub">What I Learned &amp; What It Means for Us</div>
+  <div class="t-rule"></div>
+  <div class="t-meta">Atlanta, GA &nbsp;&#xB7;&nbsp; June 2026 &nbsp;&#xB7;&nbsp; AJ Mirabal Jr.</div>
+</div>
 
-  <!-- SLIDE 2: Context -->
-  <div class="slide" id="s2">
-    <div class="slide-label">Background</div>
-    <div class="slide-heading">Why I Went &amp; What I Was After</div>
-    <div class="context-grid">
-      <div class="context-card">
-        <h3>The Proposal</h3>
-        <p>I recommended attending even four months into the role — the summit is purpose-built for DMO professionals using Simpleview, and the sessions directly map to work we're already doing.</p>
-      </div>
-      <div class="context-card">
-        <h3>The Goal</h3>
-        <p>Attend sessions relevant to our website, SEO, and content strategy. Bring back <strong>concrete, applicable learnings</strong> — not just general conference notes.</p>
-      </div>
-      <div class="context-card">
-        <h3>Networking Win</h3>
-        <p>Met my counterpart at <strong>Visit Fairfax</strong> — the adjacent DMO. Exactly the kind of peer connection I was hoping to make. Opens the door for benchmarking and idea-sharing.</p>
-      </div>
-      <div class="context-card">
-        <h3>The Takeaway</h3>
-        <p>Much of what other DMOs are working on <strong>aligns directly with initiatives already in motion here</strong> — which validates the direction we're heading and adds urgency to a few areas.</p>
-      </div>
+<!-- S2: CONTEXT -->
+<div class="slide" id="s2">
+  <div class="eyebrow">Background</div>
+  <div class="page-heading">Why I Went &amp; What I Was After</div>
+  <div class="context-grid">
+    <div class="ctx-card">
+      <h3>The Proposal</h3>
+      <p>I recommended attending even four months into the role. The summit is purpose-built for DMO professionals using Simpleview, and sessions map directly to work we are already doing.</p>
+    </div>
+    <div class="ctx-card">
+      <h3>The Goal</h3>
+      <p>Attend sessions relevant to our website, SEO, and content strategy. Bring back concrete, applicable learnings, not just general conference notes.</p>
+    </div>
+    <div class="ctx-card">
+      <h3>Networking Win</h3>
+      <p>Met my counterpart at Visit Fairfax, the adjacent DMO. Exactly the peer connection I was hoping to make. Opens the door for benchmarking and idea-sharing.</p>
+    </div>
+    <div class="ctx-card">
+      <h3>The Takeaway</h3>
+      <p>Much of what other DMOs are working on aligns directly with initiatives already in motion here, which validates our direction and adds urgency to a few areas.</p>
     </div>
   </div>
+</div>
 
-  <!-- SLIDE 3: Accessibility -->
-  <div class="slide" id="s3">
-    <div class="section-slide">
-      <div class="section-sidebar">
-        <div class="section-num">01</div>
-        <div class="section-title">Accessibility</div>
-        <div class="section-tag">SEO + AI Readiness</div>
+<!-- S3: ACCESSIBILITY -->
+<div class="slide" id="s3">
+  <div class="section-wrap">
+    <div class="sidebar">
+      <div class="s-num">01</div>
+      <div class="s-title">Accessibility</div>
+      <div class="s-tag">SEO + AI Readiness</div>
+    </div>
+    <div class="content">
+      <div class="stat-box">
+        <div class="stat-num">45%</div>
+        <div class="stat-text">of AI-generated content comes from listings. Keeping ours updated and descriptive is directly tied to how we show up in AI search.</div>
       </div>
-      <div class="section-content">
-        <div class="stat-highlight">
-          <div class="stat-num">45%</div>
-          <div class="stat-text">of AI-generated content comes from <strong>listings</strong> — keeping ours updated and descriptive is directly tied to how we show up in AI search.</div>
-        </div>
-        <ul class="points-list">
-          <li>Alt text, visible on-page text, and simplified language are table-stakes accessibility practices we should be actively implementing site-wide.</li>
-          <li><strong>Repeating context isn't redundant</strong> — visitors don't carry the background knowledge we assume. Writing simply is a feature, not a flaw.</li>
-          <li>PDFs should have HTML equivalents so AI tools can parse and surface the content more easily. (Think: trails guide, dining guide, etc.)</li>
-        </ul>
-      </div>
+      <ul class="blist">
+        <li><span>Alt text, visible on-page text, and simplified language are accessibility basics we should be actively implementing site-wide.</span></li>
+        <li><span>It is okay to repeat context that seems obvious. Visitors do not carry the background knowledge we assume. Writing simply is a feature, not a flaw.</span></li>
+        <li><span>PDFs should have HTML equivalents so AI tools can parse and surface content more easily. Think: trails guide, dining guide, and similar downloads.</span></li>
+      </ul>
     </div>
   </div>
+</div>
 
-  <!-- SLIDE 4: Site Structure -->
-  <div class="slide" id="s4">
-    <div class="section-slide">
-      <div class="section-sidebar">
-        <div class="section-num">02</div>
-        <div class="section-title">Site Structure &amp; Content Strategy</div>
-        <div class="section-tag">Validates Our Direction</div>
+<!-- S4: SITE STRUCTURE -->
+<div class="slide" id="s4">
+  <div class="section-wrap">
+    <div class="sidebar">
+      <div class="s-num">02</div>
+      <div class="s-title">Site Structure &amp; Content Strategy</div>
+      <div class="s-tag">Validates Our Direction</div>
+    </div>
+    <div class="content">
+      <p class="intro">This session hit closest to home. Another DMO audited their sitemap and cleaned house, which is exactly what I presented at the marketing retreat.</p>
+      <div class="pills">
+        <div class="pill"><span class="pill-num">300</span><span class="pill-label">Pages Removed</span></div>
+        <div class="pill"><span class="pill-num">500</span><span class="pill-label">Blogs Removed</span></div>
+        <div class="pill"><span class="pill-num">95</span><span class="pill-label">Microsites Removed</span></div>
       </div>
-      <div class="section-content">
-        <p class="section-intro">This session hit closest to home. Another DMO did exactly what I presented at the marketing retreat — and the results speak to how necessary that kind of audit is.</p>
-        <div class="cleanup-stat">
-          <div class="cleanup-pill"><span class="num">300</span><span class="label">Pages Removed</span></div>
-          <div class="cleanup-pill"><span class="num">500</span><span class="label">Blogs Removed</span></div>
-          <div class="cleanup-pill"><span class="num">95</span><span class="label">Microsites Removed</span></div>
-        </div>
-        <ul class="points-list">
-          <li><strong>Seasonal strategy:</strong> Dedicated pages per season + niche supporting blogs — but avoid overlap. The season page should rank; blogs go deeper and more specific.</li>
-          <li>Write for long-tail keywords. Niche content answers the questions AI is pulling from. Evergreen pages answer the common ones. You need both.</li>
-          <li>Our <strong>H3 heading style</strong> is not visually distinct enough — should be flagged for a design fix.</li>
-        </ul>
-      </div>
+      <ul class="blist">
+        <li><span><span class="lbl">Seasonal strategy</span> Dedicated pages per season with niche supporting blogs, but no overlap. The season page should rank; blogs go deeper and more specific.</span></li>
+        <li><span>Write for long-tail keywords. Niche content answers what AI pulls from. Evergreen pages answer the common questions. You need both.</span></li>
+        <li><span>Our H3 heading style is not visually distinct enough and should be flagged for a design fix.</span></li>
+      </ul>
     </div>
   </div>
+</div>
 
-  <!-- SLIDE 5: Microsites -->
-  <div class="slide" id="s5">
-    <div class="section-slide">
-      <div class="section-sidebar">
-        <div class="section-num">03</div>
-        <div class="section-title">Microsites</div>
-        <div class="section-tag">Opportunity</div>
-      </div>
-      <div class="section-content">
-        <p class="section-intro">Microsites work best when they're focused — one audience, one story, one objective. The key is integration with a unique brand or campaign, not general content.</p>
-        <ul class="points-list">
-          <li><strong>Potential use case:</strong> Scrape the Grape, or other niche Loudoun events/brands that have their own identity worth amplifying.</li>
-          <li>Strategy and profile study documents could be turned into mini-sites — easier for stakeholders and partners to consume than a PDF download.</li>
-          <li>Reference example: Visit Albuquerque built a standalone site around the Route 66 Centennial — same principle applies to marquee Loudoun moments.</li>
-        </ul>
-      </div>
+<!-- S5: MICROSITES -->
+<div class="slide" id="s5">
+  <div class="section-wrap">
+    <div class="sidebar">
+      <div class="s-num">03</div>
+      <div class="s-title">Microsites</div>
+      <div class="s-tag">Opportunity</div>
+    </div>
+    <div class="content">
+      <p class="intro">Microsites work best when focused on one audience, one story, one objective. The key is a unique brand or campaign, not general content.</p>
+      <ul class="blist">
+        <li><span><span class="lbl">Potential use case</span> Scrape the Grape, or other niche Loudoun events and brands that have their own identity worth amplifying.</span></li>
+        <li><span>Strategy and profile study documents could become mini-sites, easier for stakeholders and partners to consume than a PDF download.</span></li>
+        <li><span>Reference: Visit Albuquerque built a standalone site around the Route 66 Centennial. Same principle applies to marquee Loudoun moments.</span></li>
+      </ul>
     </div>
   </div>
+</div>
 
-  <!-- SLIDE 6: CMS Design & Governance -->
-  <div class="slide" id="s6">
-    <div class="section-slide">
-      <div class="section-sidebar">
-        <div class="section-num">04</div>
-        <div class="section-title">CMS Design &amp; Governance</div>
-        <div class="section-tag">Process + Tools</div>
-      </div>
-      <div class="section-content">
-        <ul class="points-list">
-          <li><strong>Mobile-first design</strong> — and reducing menu items. Simpler navigation ties directly back to the sitemap cleanup work.</li>
-          <li>Build a <strong>Website Governance Plan</strong> — formalizing content types, schedules, priority levels, and publishing cadences. Builds on what's already in Asana.</li>
-          <li>Page photos and descriptions appear in on-site search results — they need to be accurate and relevant, not just visually nice.</li>
-          <li><strong>Adobe AI Content Visibility Checker</strong> (Chrome extension) — shows what AI can "see" on our site. Worth testing across key pages.</li>
-          <li>LLMs favor article-style content: text + images, minimal widgets. This shapes how we should structure blogs and guides.</li>
-          <li>CMS tags improve search — I'm planning to build a tool to auto-fill tag fields based on page/article content.</li>
-        </ul>
-      </div>
+<!-- S6: CMS DESIGN -->
+<div class="slide" id="s6">
+  <div class="section-wrap">
+    <div class="sidebar">
+      <div class="s-num">04</div>
+      <div class="s-title">CMS Design &amp; Governance</div>
+      <div class="s-tag">Process + Tools</div>
+    </div>
+    <div class="content">
+      <ul class="blist">
+        <li><span><span class="lbl">Mobile-first design</span> Reducing menu items ties directly back to the sitemap cleanup work.</span></li>
+        <li><span><span class="lbl">Website Governance Plan</span> Formalizing content types, schedules, priority levels, and publishing cadences. Builds on what is already in Asana.</span></li>
+        <li><span>Page photos and descriptions appear in on-site search results and need to be accurate and relevant, not just visually nice.</span></li>
+        <li><span><span class="lbl">Adobe AI Content Visibility Checker</span> A Chrome extension that shows what AI can see on our site. Worth testing across key pages.</span></li>
+        <li><span>LLMs favor article-style content: text and images with minimal widgets. This shapes how we should structure blogs and guides.</span></li>
+        <li><span>CMS tags improve search. I am planning to build a tool to auto-fill tag fields based on page and article content.</span></li>
+      </ul>
     </div>
   </div>
+</div>
 
-  <!-- SLIDE 7: SEO -->
-  <div class="slide" id="s7">
-    <div class="section-slide">
-      <div class="section-sidebar">
-        <div class="section-num">05</div>
-        <div class="section-title">SEO &amp; AI Visibility</div>
-        <div class="section-tag">Strategy Shift</div>
-      </div>
-      <div class="section-content">
-        <p class="section-intro">The biggest mindset shift from this summit: AI doesn't rank sites — it picks the best answer. That changes how we should think about content.</p>
-        <ul class="points-list">
-          <li><strong>Answer first.</strong> Put the direct, relevant answer at the top of any page or article — don't bury it in background. A spring page should show spring events in paragraph one.</li>
-          <li><strong>Measure visibility, not just traffic.</strong> AI citations and mentions don't always drive clicks — but they still matter for brand presence.</li>
-          <li>Explore <strong>hub pages</strong> that support deeper content (e.g., `/restaurants/pizza`) — a structure that gives both users and AI a clear content hierarchy.</li>
-          <li><strong>FAQs are powerful</strong> for AI discoverability — direct Q&amp;A format is exactly what LLMs pull from.</li>
-          <li>Content should be consistent across channels — web, YouTube descriptions, social captions, Reddit. The signal adds up.</li>
-          <li><strong>File naming standards</strong> (similar to Jen S's media guidelines) should extend to the CMS and asset library.</li>
-        </ul>
-      </div>
+<!-- S7: SEO -->
+<div class="slide" id="s7">
+  <div class="section-wrap">
+    <div class="sidebar">
+      <div class="s-num">05</div>
+      <div class="s-title">SEO &amp; AI Visibility</div>
+      <div class="s-tag">Strategy Shift</div>
+    </div>
+    <div class="content">
+      <p class="intro">The biggest mindset shift from this summit: AI does not rank sites, it picks the best answer. That changes how we should think about content.</p>
+      <ul class="blist">
+        <li><span><span class="lbl">Answer first</span> Put the direct answer at the top of any page or article before supporting details. A spring page should show spring events in paragraph one.</span></li>
+        <li><span><span class="lbl">Measure visibility, not just traffic</span> AI citations and mentions do not always drive clicks, but they still matter for brand presence.</span></li>
+        <li><span><span class="lbl">Hub pages</span> Support deeper content such as /restaurants/pizza, giving users and AI a clear content hierarchy.</span></li>
+        <li><span><span class="lbl">FAQs</span> Direct Q&amp;A format is exactly what LLMs pull from. A strong opportunity for discoverability.</span></li>
+        <li><span>Content should be consistent across channels: web, YouTube descriptions, social captions, Reddit. The signal adds up.</span></li>
+        <li><span>File naming standards, similar to Jen S's media guidelines, should extend to the CMS and asset library.</span></li>
+      </ul>
     </div>
   </div>
+</div>
 
-  <!-- SLIDE 8: WCAG + Future Proof -->
-  <div class="slide" id="s8">
-    <div class="section-slide">
-      <div class="section-sidebar">
-        <div class="section-num">06</div>
-        <div class="section-title">Future-Proofing the Site</div>
-        <div class="section-tag">Accessibility = SEO</div>
-      </div>
-      <div class="section-content">
-        <p class="section-intro">The clearest theme across sessions: accessibility and SEO are the same work. Investing in one is investing in both.</p>
-        <ul class="points-list">
-          <li>Follow <strong>WCAG AA guidelines</strong> — the standard for accessible websites. We should know where we stand against this benchmark.</li>
-          <li>Consistent navigation across the site (menus, design patterns) is both a usability and accessibility requirement.</li>
-          <li>Simplified language, clear headings, and descriptive alt text aren't just nice-to-haves — they directly influence how AI interprets and surfaces our content.</li>
-          <li>Doing this work doesn't require a separate accessibility project — it's baked into good content and CMS practice.</li>
-        </ul>
-      </div>
+<!-- S8: FUTURE-PROOF -->
+<div class="slide" id="s8">
+  <div class="section-wrap">
+    <div class="sidebar">
+      <div class="s-num">06</div>
+      <div class="s-title">Future-Proofing the Site</div>
+      <div class="s-tag">Accessibility = SEO</div>
+    </div>
+    <div class="content">
+      <p class="intro">The clearest theme across sessions: accessibility and SEO are the same work. Investing in one is investing in both.</p>
+      <ul class="blist">
+        <li><span><span class="lbl">WCAG AA guidelines</span> The standard for accessible websites. We should know where we stand against this benchmark.</span></li>
+        <li><span>Consistent navigation across the site, including menus and design patterns, is both a usability and accessibility requirement.</span></li>
+        <li><span>Simplified language, clear headings, and descriptive alt text directly influence how AI interprets and surfaces our content.</span></li>
+        <li><span>This does not require a separate accessibility project. It is baked into good content and CMS practice.</span></li>
+      </ul>
     </div>
   </div>
+</div>
 
-  <!-- SLIDE 9: Summary Table -->
-  <div class="slide" id="s9">
-    <div class="slide-label">Summary</div>
-    <div class="slide-heading">What This Means for Visit Loudoun</div>
-    <table class="summary-table">
-      <thead>
-        <tr>
-          <th>Area</th>
-          <th>Opportunity / Action</th>
-          <th>Connection to Existing Work</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Accessibility</td>
-          <td>Alt text, simplified language, HTML versions of PDFs</td>
-          <td>Directly improves AI search visibility</td>
-        </tr>
-        <tr>
-          <td>Listings</td>
-          <td>Keep updated + descriptive (45% of AI content pulls from here)</td>
-          <td>CRM data quality work already in progress</td>
-        </tr>
-        <tr>
-          <td>Site Structure</td>
-          <td>Sitemap audit, remove redundant pages, seasonal content strategy</td>
-          <td>Validates what I presented at the marketing retreat</td>
-        </tr>
-        <tr>
-          <td>Microsites</td>
-          <td>Consider for niche events/brands (Scrape the Grape, etc.)</td>
-          <td>New opportunity to explore with leadership</td>
-        </tr>
-        <tr>
-          <td>CMS Governance</td>
-          <td>Formal governance plan — content types, schedules, priorities</td>
-          <td>Expands on existing Asana project structure</td>
-        </tr>
-        <tr>
-          <td>SEO / AI</td>
-          <td>Answer-first content, hub pages, FAQs, measure visibility</td>
-          <td>Aligns with Miles/BrightEdge recommendations</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+<!-- S9: SUMMARY -->
+<div class="slide" id="s9">
+  <div class="eyebrow">Summary</div>
+  <div class="page-heading">What This Means for Visit Loudoun</div>
+  <table class="sum-table">
+    <thead>
+      <tr>
+        <th>Area</th>
+        <th>Opportunity / Action</th>
+        <th>Connection to Existing Work</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Accessibility</td>
+        <td>Alt text, simplified language, HTML versions of PDFs</td>
+        <td>Directly improves AI search visibility</td>
+      </tr>
+      <tr>
+        <td>Listings</td>
+        <td>Keep updated and descriptive (45% of AI content pulls from here)</td>
+        <td>CRM data quality work already in progress</td>
+      </tr>
+      <tr>
+        <td>Site Structure</td>
+        <td>Sitemap audit, remove redundant pages, seasonal content strategy</td>
+        <td>Validates what I presented at the marketing retreat</td>
+      </tr>
+      <tr>
+        <td>Microsites</td>
+        <td>Consider for niche events and brands like Scrape the Grape</td>
+        <td>New opportunity to explore with leadership</td>
+      </tr>
+      <tr>
+        <td>CMS Governance</td>
+        <td>Formal governance plan covering content types, schedules, priorities</td>
+        <td>Expands on existing Asana project structure</td>
+      </tr>
+      <tr>
+        <td>SEO / AI</td>
+        <td>Answer-first content, hub pages, FAQs, measure visibility</td>
+        <td>Aligns with Miles / BrightEdge recommendations</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
-  <!-- SLIDE 10: Close -->
-  <div class="slide" id="s10">
-    <div class="close-icon">🌿</div>
-    <div class="close-heading">The Direction Is Right.<br>Now Let's Move Faster.</div>
-    <div class="close-body">The work we're already doing — content audits, SEO strategy, CMS structure — is exactly what other DMOs are investing in. This summit confirmed we're on the right path and gave us a clearer picture of what to prioritize next.</div>
-    <div class="next-steps">
-      <div class="next-step-chip">Website Governance Plan</div>
-      <div class="next-step-chip">Sitemap Audit</div>
-      <div class="next-step-chip">Listings Refresh</div>
-      <div class="next-step-chip">WCAG AA Benchmark</div>
-      <div class="next-step-chip">CMS Tag Automation</div>
-    </div>
+<!-- S10: CLOSE -->
+<div class="slide" id="s10">
+  <div class="close-icon">&#127807;</div>
+  <div class="close-h">The Direction Is Right.<br>Now Let's Move Faster.</div>
+  <div class="close-p">The work we are already doing, content audits, SEO strategy, CMS structure, is exactly what other DMOs are investing in. This summit confirmed we are on the right path and gave us a clearer picture of what to prioritize next.</div>
+  <div class="chips">
+    <div class="chip">Website Governance Plan</div>
+    <div class="chip">Sitemap Audit</div>
+    <div class="chip">Listings Refresh</div>
+    <div class="chip">WCAG AA Benchmark</div>
+    <div class="chip">CMS Tag Automation</div>
   </div>
+  <div style="margin-top: 32px; font-size: 13px; color: rgba(255,255,255,0.45);">
+    Fuller breakdown of takeaways &nbsp;&rarr;&nbsp;<a href="https://docs.google.com/document/d/1ZgSvm0RSwW5y2mzEzR5FheMKW5v-MaxkfaxpWXPttG4/edit?usp=sharing" target="_blank" style="color: var(--gold-light); text-decoration: none; border-bottom: 1px solid rgba(232,208,138,0.4); padding-bottom: 1px;">View in Google Docs</a>
+  </div>
+</div>
 
 </div>
 
-<!-- Navigation -->
+<!-- NAV -->
 <div class="nav">
-  <button id="prevBtn" onclick="changeSlide(-1)" disabled>←</button>
+  <button id="prevBtn" onclick="go(-1)" disabled>&#8592;</button>
   <div class="dots" id="dots"></div>
   <span class="counter" id="counter">1 / 10</span>
-  <button id="nextBtn" onclick="changeSlide(1)">→</button>
+  <button id="nextBtn" onclick="go(1)">&#8594;</button>
 </div>
 
 <script>
-  const slides = document.querySelectorAll('.slide');
-  const dotsContainer = document.getElementById('dots');
-  let current = 0;
+const slides = document.querySelectorAll('.slide');
+const dotsEl = document.getElementById('dots');
+let cur = 0;
 
-  // Build dots
-  slides.forEach((_, i) => {
-    const d = document.createElement('div');
-    d.className = 'dot' + (i === 0 ? ' active' : '');
-    d.onclick = () => goTo(i);
-    dotsContainer.appendChild(d);
-  });
+slides.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+});
 
-  function goTo(n) {
-    slides[current].classList.remove('active');
-    dotsContainer.children[current].classList.remove('active');
-    current = n;
-    slides[current].classList.add('active');
-    dotsContainer.children[current].classList.add('active');
-    document.getElementById('counter').textContent = `${current + 1} / ${slides.length}`;
-    document.getElementById('prevBtn').disabled = current === 0;
-    document.getElementById('nextBtn').disabled = current === slides.length - 1;
-  }
+function goTo(n) {
+  slides[cur].classList.remove('active');
+  dotsEl.children[cur].classList.remove('active');
+  cur = n;
+  slides[cur].classList.add('active');
+  dotsEl.children[cur].classList.add('active');
+  document.getElementById('counter').textContent = (cur + 1) + ' / ' + slides.length;
+  document.getElementById('prevBtn').disabled = cur === 0;
+  document.getElementById('nextBtn').disabled = cur === slides.length - 1;
+}
 
-  function changeSlide(dir) {
-    const next = current + dir;
-    if (next >= 0 && next < slides.length) goTo(next);
-  }
+function go(dir) {
+  const n = cur + dir;
+  if (n >= 0 && n < slides.length) goTo(n);
+}
 
-  document.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
-  });
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(-1);
+});
 </script>
 </body>
 </html>
